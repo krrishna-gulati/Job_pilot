@@ -24,9 +24,28 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      # Each run starts on a fresh machine, so bring back the job database from
+      # the previous run. Without it, already-sent jobs are emailed again and
+      # follow-up reminders / weekly stats are lost. First run: nothing to restore.
+      - name: Restore job database
+        uses: actions/cache/restore@v4
+        with:
+          path: job_tracker.db
+          key: jobpilot-db-${{ github.run_id }}
+          restore-keys: jobpilot-db-
+
       - name: Run JobPilot
         run: python job_alert.py
-        env: # ← ADD THIS
+        env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_PASSWORD: ${{ secrets.GMAIL_PASSWORD }}
           TO_EMAIL: ${{ secrets.TO_EMAIL }}
+
+      # Only saved when the run succeeds, so a failed run never marks jobs as
+      # "sent" that you didn't actually receive. Cache keys are immutable, hence
+      # one new key per run; the restore step above always picks the newest.
+      - name: Save job database
+        uses: actions/cache/save@v4
+        with:
+          path: job_tracker.db
+          key: jobpilot-db-${{ github.run_id }}-${{ github.run_attempt }}
