@@ -19,19 +19,48 @@ env/
 ENV/
 
 # ── Credentials & Secrets ────────────────────────────────
+# Any .env variant (.env.local, .env.prod, ...) — only the template is committed
 .env
+.env.*
+!.env.example
 *.key
 *.pem
+*.p12
+*.pfx
+# Google / Gmail OAuth files (used by Gmail MCP / Google APIs)
+credentials.json
+token.json
+token.pickle
+client_secret*.json
+gcp-oauth.keys.json
+service-account*.json
+# Claude / MCP local configs
 claude_config.json
 claude_desktop_config.json
+.claude/settings.local.json
 
-# ── Project Specific ─────────────────────────────────────
-job_tracker.db
-job_tracker_1.db
+# ── Personal data (job history, logs, scrape results) ────
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.log
 job_alert_log.txt
+.scrape_cache.json
+hirist_debug.html
 uv.lock
 examples.py
-hirist_debug.html
+
+# ── Personal / local-only files ──────────────────────────
+rought.txt
+JobPilot_Documentation.pdf
+
+# ── Test & tool caches ───────────────────────────────────
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
 # ── IDEs ─────────────────────────────────────────────────
 .vscode/
@@ -42,12 +71,4 @@ hirist_debug.html
 # ── OS ───────────────────────────────────────────────────
 .DS_Store
 Thumbs.db
-
-# ── Cache ─────────────────────────────────────────────────
-.scrape_cache.json
-
-# Personal notes
-rought.txt
-
-# Original author's documentation (kept locally only)
-JobPilot_Documentation.pdf
+Desktop.ini
