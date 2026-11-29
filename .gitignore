@@ -1,0 +1,53 @@
+# ── Python ───────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+
+# ── Package / Distribution ───────────────────────────────
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+
+# ── Virtual Environments ─────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ── Credentials & Secrets ────────────────────────────────
+.env
+*.key
+*.pem
+claude_config.json
+claude_desktop_config.json
+
+# ── Project Specific ─────────────────────────────────────
+job_tracker.db
+job_tracker_1.db
+job_alert_log.txt
+uv.lock
+examples.py
+hirist_debug.html
+
+# ── IDEs ─────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── OS ───────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Cache ─────────────────────────────────────────────────
+.scrape_cache.json
+
+# Personal notes
+rought.txt
+
+# Original author's documentation (kept locally only)
+JobPilot_Documentation.pdf
